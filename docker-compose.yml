@@ -1,0 +1,14 @@
+services:
+  telebot:
+    build: .
+    container_name: telebot
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEBOT_DB_PATH: /app/data/telebot.db
+      COOKIES_FILE: /app/data/netflix.cookies.json
+    volumes:
+      - telebot_data:/app/data
+
+volumes:
+  telebot_data:
